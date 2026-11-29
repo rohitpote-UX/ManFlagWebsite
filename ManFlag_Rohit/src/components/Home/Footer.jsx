@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -49,34 +50,41 @@ export default function Footer() {
         {/* LEFT BRAND */}
         <div className="footer-col p-8 md:p-10 border-b md:border-b-0 lg:border-r border-neutral-800 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 bg-white rounded-sm relative">
-                <img src='../../../public/Images/GYM2.png' alt="" className="w-full h-full object-cover" />
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-8 h-8 bg-white rounded-sm overflow-hidden">
+                <img src="/Images/GYM2.png" alt="ManFlag" className="w-full h-full object-cover" />
               </div>
               <h2 className="font-semibold text-lg tracking-wide font-[M2]">
-              <span className="text-red-600 "> Man</span>Flag
+                <span className="text-red-600">Man</span>Flag
               </h2>
             </div>
 
-            <p className="text-sm text-neutral-400 leading-relaxed max-w-[220px]">
+            <p className="text-sm text-neutral-400 leading-relaxed max-w-[240px]">
               CRAFTING THOUGHTFUL DIGITAL EXPERIENCES BUILT ON CLARITY,
               PURPOSE, AND PRECISION.
             </p>
 
-            <h2 className="font-[M1] text-red-600 mt-6">2018</h2>
+            <h2 className="font-[M1] text-red-600 mt-6 tracking-widest">EST. 2018</h2>
           </div>
         </div>
 
         {/* NAVIGATION */}
         <div className="footer-col border-b md:border-b-0 lg:border-r border-neutral-800">
-          {["HOME", "ABOUT", "WORKS", "BLOGS", "CONTACT"].map((item, i) => (
-            <div
+          {[
+            { label: "HOME", path: "/" },
+            { label: "ABOUT", path: "/about" },
+            { label: "WORKS", path: "/works" },
+            { label: "GALLERY", path: "/Gallery" },
+            { label: "CONTACT", path: "/contact" },
+          ].map((item, i) => (
+            <Link
               key={i}
-              className="group flex items-center justify-between px-10 py-6 border-b border-neutral-800 hover:bg-[#151515] transition-colors duration-500 cursor-pointer"
+              to={item.path}
+              className="group flex items-center justify-between px-8 md:px-10 py-5 border-b border-neutral-800 hover:bg-[#151515] transition-colors duration-500 cursor-pointer"
             >
-              <span className="text-sm tracking-widest group-hover:translate-x-2 group-hover:text-red-500 transition-all duration-300">{item}</span>
+              <span className="text-sm tracking-[0.2em] group-hover:translate-x-2 group-hover:text-red-500 transition-all duration-300">{item.label}</span>
               <ArrowRight size={16} className="text-neutral-500 group-hover:text-red-500 group-hover:-rotate-45 transition-all duration-300" />
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -114,15 +122,18 @@ export default function Footer() {
 
       <div className="footer-bottom-trigger">
         {/* BOOK CALL ROW */}
-        <div className="footer-bottom group flex justify-between items-center border-b border-neutral-800 px-8 md:px-10 py-8 hover:bg-[#111] transition-colors duration-500 cursor-pointer">
-          <span className="tracking-widest text-sm text-red-600 group-hover:text-red-500 group-hover:translate-x-2 transition-all duration-300">BOOK A CALL</span>
+        <Link to="/BookCall" className="footer-bottom group flex justify-between items-center border-b border-neutral-800 px-8 md:px-10 py-8 hover:bg-[#111] transition-colors duration-500 cursor-pointer">
+          <span className="tracking-[0.25em] text-sm text-red-600 group-hover:text-red-500 group-hover:translate-x-2 transition-all duration-300 font-semibold">BOOK A CALL</span>
           <ArrowRight size={18} className="text-red-600 group-hover:translate-x-2 transition-transform duration-300" />
-        </div>
+        </Link>
 
         {/* HUGE TYPOGRAPHY */}
-        <div className="footer-bottom w-full overflow-hidden relative min-h-[100px] md:min-h-[auto] group cursor-default">
-          <h1 className="text-[14vw] lg:text-[12.5vw] text-center absolute md:static top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 md:translate-x-0 md:translate-y-0 md:my-8 leading-none font-extrabold tracking-tight text-white/10 group-hover:text-white/30 transition-colors duration-700 whitespace-nowrap font-sans">
-            <span className="text-[3vw] lg:text-[2vw] text-left absolute left-2 lg:left-8 -top-4 lg:bottom-46 font-extralight tracking-widest leading-none text-red-600/50 group-hover:text-red-600 transition-colors duration-700">Thank you</span>GANESH WASKE
+        <div className="footer-bottom w-full overflow-hidden relative py-8 md:py-10 px-6 md:px-10 group cursor-default">
+          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-red-600/60 group-hover:text-red-600 transition-colors duration-700 mb-2">
+            Thank you
+          </p>
+          <h1 className="text-[12vw] lg:text-[11vw] text-center leading-none font-extrabold tracking-tight text-white/10 group-hover:text-white/25 transition-colors duration-700 whitespace-nowrap font-sans">
+            GANESH WASKE
           </h1>
         </div>
       </div>

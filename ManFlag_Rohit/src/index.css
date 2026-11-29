@@ -2,43 +2,43 @@
 
 @font-face {
     font-family: m1;
-    src: url(..//public/Fonts/M1.otf);
+    src: url(/Fonts/M1.otf);
 }
 @font-face {
-    font-family: m1;
-    src: url(..//public/Fonts/M2.otf);
+    font-family: M1;
+    src: url(/Fonts/M1.otf);
 }
-
-
+@font-face {
+    font-family: M2;
+    src: url(/Fonts/M2.otf);
+}
 @font-face {
     font-family: Casta1;
-    src: url(..//public/Fonts/Casta1.otf);
+    src: url(/Fonts/Casta1.otf);
 }
 @font-face {
     font-family: Casta2;
-    src: url(..//public/Fonts/Casta2.otf);
+    src: url(/Fonts/Casta2.otf);
 }
 @font-face {
     font-family: t;
-    src: url(..//public/Fonts/t.ttf);
+    src: url(/Fonts/t.ttf);
 }
 @font-face {
     font-family: t2;
-    src: url(..//public/Fonts/t2.ttf);
+    src: url(/Fonts/t2.ttf);
 }
-
-
 @font-face {
     font-family: t3;
-    src: url(..//public/Fonts/t3.ttf);
+    src: url(/Fonts/t3.ttf);
 }
 @font-face {
     font-family: j;
-    src: url(..//public/Fonts/j.otf);
+    src: url(/Fonts/j.otf);
 }
 @font-face {
     font-family: j2;
-    src: url(..//public/Fonts/j2.otf);
+    src: url(/Fonts/j2.otf);
 }
 
 @keyframes marquee {
@@ -66,4 +66,12 @@
 html, body {
   overflow-x: hidden;
   max-width: 100vw;
+  background-color: #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #dc2626;
+  color: #ffffff;
 }

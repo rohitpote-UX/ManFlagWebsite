@@ -135,7 +135,7 @@ const HomeLanding = () => {
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-[110vh] overflow-hidden bg-black text-white"
+      className="relative w-full min-h-screen h-screen overflow-hidden bg-black text-white"
     >
 
       {/* BACKGROUND GRADIENT */}
@@ -143,7 +143,7 @@ const HomeLanding = () => {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 70% 50%, #C1121F 0%, #6a0008 40%, #000000 75%)"
+            "radial-gradient(circle at 72% 48%, #C1121F 0%, #6a0008 38%, #000000 76%)"
         }}
       />
 
@@ -157,12 +157,25 @@ const HomeLanding = () => {
       </div>
 
       {/* DESKTOP IMAGE */}
-      <div className="absolute right-[5%] lg:right-[8%] top-[18%] z-10 hidden md:block" ref={desktopImageRef}>
-        <img
-          src={D2}
-          alt="gym"
-          className="w-[60vw] lg:w-[45vw] h-[55vh] lg:h-[80vh] object-cover z-20 rounded-xl shadow-2xl transition duration-500 brightness-95"
-        />
+      <div
+        className="absolute right-[5%] lg:right-[7%] top-[16%] z-10 hidden md:block"
+        ref={desktopImageRef}
+      >
+        <div className="relative w-[52vw] lg:w-[42vw] h-[64vh] lg:h-[76vh] rounded-2xl overflow-hidden border border-white/15 shadow-[0_30px_90px_rgba(193,18,31,0.3)] group">
+          <img
+            src={D2}
+            alt="ManFlag Fitness Training"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+          <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/80">
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
+              EST. 2018
+            </span>
+            <span>KUSUR / KARAD</span>
+          </div>
+        </div>
       </div>
 
       {/* MOBILE IMAGE / VIDEO STACK ANIMATION */}

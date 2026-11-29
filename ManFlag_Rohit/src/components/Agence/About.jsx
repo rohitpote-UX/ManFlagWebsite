@@ -64,10 +64,10 @@ const About = () => {
       {/* GRID BACKGROUND */}
       <GridLines />
 
-      <div className="max-w-[1400px] mx-auto pt-4 px-0">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 py-20 lg:py-28 relative z-10">
 
-        {/* TOP STACK CARDS (20vh) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 min-h-[20vh] border border-[#1a1a1a]">
+        {/* TOP STACK CARDS */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#1a1a1a] rounded-t-2xl overflow-hidden">
 
           <div className="stack-item">
             <StatsCard
@@ -108,14 +108,17 @@ const About = () => {
         </div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 border border-t-0 border-[#1a1a1a]">
+        <div className="border border-t-0 border-[#1a1a1a] rounded-b-2xl overflow-hidden">
 
           {/* OWNER STORY */}
-          <div className="stack-item col-span-1 lg:col-span-2 p-6 md:p-10 lg:p-12 border border-[#1a1a1a] flex items-end min-h-[50vh] lg:min-h-[70vh] relative z-50">
+          <div className="stack-item p-8 sm:p-10 md:p-14 lg:p-16 border-b border-[#1a1a1a] flex flex-col justify-between gap-10 min-h-[45vh] lg:min-h-[55vh] relative z-10">
+            <p className="text-xs tracking-[0.28em] uppercase text-red-500 font-semibold">
+              • OUR ORIGIN &amp; MISSION
+            </p>
 
             <h1
               ref={paragraphRef}
-              className="text-[6vw] sm:text-[34px] lg:text-[42px] leading-[1.3] lg:leading-[1.1] font-bold uppercase w-full lg:w-[45vw] break-words"
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] leading-[1.3] lg:leading-[1.2] font-bold uppercase max-w-5xl tracking-tight"
             >
               {`WHAT STARTED AS ONE MAN'S PASSION FOR FITNESS IN A SMALL
       TOWN HAS NOW BECOME A COMMUNITY OF PEOPLE CHASING
@@ -125,9 +128,10 @@ const About = () => {
       AND THE BELIEF THAT EVERY PERSON CAN TRANSFORM
       THEIR BODY AND MIND.
     `
-                .split(" ")
+                .split(/\s+/)
+                .filter(Boolean)
                 .map((word, i) => (
-                  <span key={i} className="text-[#2a2a2a] mr-2">
+                  <span key={i} className="text-[#3a3a3a] mr-2.5 inline-block">
                     {word}
                   </span>
                 ))}
@@ -135,26 +139,29 @@ const About = () => {
 
           </div>
 
-          {/* IMAGE */}
-          <div className="stack-item">
-            <ImageCard />
-          </div>
+          {/* BOTTOM 3-COLUMN ROW (NO EMPTY CELL) */}
+          <div className="grid grid-cols-1 md:grid-cols-3">
+            {/* IMAGE */}
+            <div className="stack-item border-b md:border-b-0 md:border-r border-[#1a1a1a]">
+              <ImageCard />
+            </div>
 
-          {/* STATS */}
-          <div className="stack-item">
-            <StatsCard
-              title="TRANSFORMATIONS"
-              number={350}
-              image="https://images.unsplash.com/photo-1534438327276-14e5300c3a48"
-            />
-          </div>
+            {/* STATS */}
+            <div className="stack-item">
+              <StatsCard
+                title="TRANSFORMATIONS"
+                number={350}
+                image="https://images.unsplash.com/photo-1534438327276-14e5300c3a48"
+              />
+            </div>
 
-          <div className="stack-item">
-            <StatsCard
-              title="YEARS OF EXPERIENCE"
-              number={7}
-              image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"
-            />
+            <div className="stack-item">
+              <StatsCard
+                title="YEARS OF EXPERIENCE"
+                number={7}
+                image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"
+              />
+            </div>
           </div>
 
         </div>

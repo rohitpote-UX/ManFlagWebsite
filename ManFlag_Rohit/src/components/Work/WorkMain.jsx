@@ -2,17 +2,17 @@ import React from 'react'
 import WorkTag from './WorkTag'
 import Navone from '../Home/Nav/Navone'
 import GridLines from '../Agence/GridLines'
-import Workcards from './Workcards'
+import Footer from '../Home/Footer'
 
 const WorkMain = () => {
   return (
-    <div className=' bg-b w-full  '>
+    <div className='bg-black text-white w-full min-h-screen relative'>
         <Navone/>
         <GridLines/>
-       <div className="mt-16">
+       <div className="pt-20 md:pt-24">
          <WorkTag/>
-        
        </div>
+       <Footer/>
     </div>
   )
 }

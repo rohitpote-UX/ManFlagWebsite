@@ -31,20 +31,19 @@ const TeamMain = () => {
   }, []);
 
   return (
-   <div ref={containerRef}>
-     <div className="w-full bg-black text-white flex flex-col md:flex-row items-start pb-0 px-6 md:px-10 lg:px-16 mt-10 gap-8 md:gap-0">
-     
+   <div ref={containerRef} className="bg-black text-white pt-24 lg:pt-32">
+     <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-start md:items-end justify-between pb-6 px-6 md:px-12 lg:px-16 gap-8 md:gap-12">
 
       {/* LEFT SIDE */}
       <div className="w-full md:w-2/3 team-fade">
-        <p className="text-gray-400 tracking-widest text-xs md:text-sm mb-4 md:mb-6">
+        <p className="text-red-500 tracking-[0.28em] uppercase text-xs font-semibold mb-4 md:mb-6">
           • FITNESS PROGRAMS
         </p>
 
-        <h1 className="text-[16vw] sm:text-[14vw] md:text-[100px] lg:text-[130px] leading-[0.9] font-extrabold uppercase text-red-600 font-[t2] tracking-tight">
+        <h1 className="text-[14vw] sm:text-[11vw] md:text-[84px] lg:text-[116px] leading-[0.9] font-extrabold uppercase text-red-600 font-[t2] tracking-tight">
           BUILT TO
           <br />
-          <span className="text-gray-300">TRANSFORM</span>
+          <span className="text-gray-200">TRANSFORM</span>
         </h1>
       </div>
 
@@ -57,7 +56,6 @@ const TeamMain = () => {
         </p>
       </div>
 
-    
     </div>
     <Trainers/>
    </div>

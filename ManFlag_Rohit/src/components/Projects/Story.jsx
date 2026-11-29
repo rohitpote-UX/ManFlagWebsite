@@ -54,61 +54,77 @@ export default function Story() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-black text-white px-6 md:px-10 lg:px-20 py-12 lg:py-14"
+      className="relative w-full min-h-screen bg-black text-white px-6 md:px-12 lg:px-16 py-24 lg:py-32"
     >
       {/* BACKGROUND GRADIENT */}
       <div className="absolute inset-0 bg-gradient-to-br from-red-900/20 via-black to-black pointer-events-none" />
 
-      {/* HEADER */}
-      <div className="relative flex justify-between items-start">
-        <h1 className="text-[17vw] lg:text-[14vw] leading-none font-extrabold tracking-tight text-white/80 font-[t2] transition-transform duration-700 hover:scale-[1.02] origin-left cursor-default">
-          <span className="text-red-600/60 transition-colors duration-500 hover:text-red-600 cursor-default">MY</span>STORY
-        </h1>
+      <div className="relative max-w-[1440px] mx-auto">
+        {/* HEADER */}
+        <div className="flex justify-between items-start">
+          <h1 className="text-[16vw] lg:text-[12vw] leading-none font-extrabold tracking-tight text-white/85 font-[t2] transition-transform duration-700 hover:scale-[1.01] origin-left cursor-default">
+            <span className="text-red-600/80 transition-colors duration-500 hover:text-red-600 cursor-default">MY</span>STORY
+          </h1>
 
-        <ArrowDownRight
-          size={80}
-          className="text-red-600 mt-6 hidden md:block hover:rotate-[-45deg] transition-transform duration-500 cursor-pointer"
-        />
-      </div>
+          <ArrowDownRight
+            size={72}
+            className="text-red-600 mt-4 hidden md:block hover:rotate-[-45deg] transition-transform duration-500 cursor-pointer"
+          />
+        </div>
 
-      {/* META INFO */}
-      <div className="story-fade relative mt-8 lg:mt-10 flex justify-between text-[10px] md:text-xs uppercase tracking-widest text-white/60 border-b border-white/10 pb-4 gap-2 text-center md:text-left">
-        <span className="hover:text-red-500 transition-colors cursor-pointer">Ganesh Waske</span>
-        <span className="hidden sm:inline hover:text-white transition-colors cursor-default">Gym Owner / Personal Trainer</span>
-        <span className="sm:hidden hover:text-white transition-colors cursor-default">Gym Owner</span>
-        <span className="hover:text-white transition-colors cursor-default">Kolewadi, India</span>
-      </div>
+        {/* META INFO */}
+        <div className="story-fade mt-8 lg:mt-10 flex flex-wrap justify-between items-center text-[11px] md:text-xs uppercase tracking-[0.22em] text-white/60 border-b border-white/10 pb-5 gap-3">
+          <span className="hover:text-red-500 transition-colors cursor-pointer font-semibold text-white/80">Ganesh Waske</span>
+          <span className="hidden sm:inline hover:text-white transition-colors cursor-default">Gym Owner / Personal Trainer</span>
+          <span className="sm:hidden hover:text-white transition-colors cursor-default">Gym Owner</span>
+          <span className="hover:text-white transition-colors cursor-default">Kolewadi, India</span>
+        </div>
 
-      {/* CONTENT */}
-      <div className="relative grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 mt-12 lg:mt-20 font-[m1]">
-        {/* LEFT */}
-        <p className="text-xl leading-relaxed text-white/80">
-          {textSplit(
-            "Driven by discipline and passion for fitness, I transformed my own journey of strength and self-belief into a profession. For me, training is not just about lifting weights — it is about building confidence, consistency, and character. Every session is a step toward unlocking hidden potential and creating a stronger mindset."
-          )}
-        </p>
+        {/* EDITORIAL GYM FLOOR BANNER */}
+        <div className="story-fade mt-10 lg:mt-14 relative w-full h-[220px] sm:h-[300px] lg:h-[380px] rounded-2xl overflow-hidden border border-white/10 group">
+          <img
+            src="/Images/editorial-gym-floor.jpg"
+            alt="ManFlag Fitness Training Floor"
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+          <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/80">
+            <span>TRAINING FLOOR &amp; IRON</span>
+            <span className="text-red-500 font-semibold">BUILT FOR RESULTS</span>
+          </div>
+        </div>
 
-        {/* RIGHT */}
-        <div className="space-y-10">
-          <p className="text-sm leading-relaxed text-white/60 hover:text-white/80 transition-colors duration-500">
+        {/* CONTENT */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 mt-14 lg:mt-20 font-[m1]">
+          {/* LEFT */}
+          <p className="text-xl lg:text-2xl leading-relaxed text-white/90">
             {textSplit(
-              "I believe true fitness is a balance of physical strength, mental resilience, and lifestyle discipline. Using modern training methods, functional workouts, and personalized programs, I help individuals reshape their bodies and redefine their limits. My coaching philosophy is rooted in real results, sustainable growth, and long-term transformation."
+              "Driven by discipline and passion for fitness, I transformed my own journey of strength and self-belief into a profession. For me, training is not just about lifting weights — it is about building confidence, consistency, and character. Every session is a step toward unlocking hidden potential and creating a stronger mindset."
             )}
           </p>
 
-          <p className="text-sm leading-relaxed text-white/60 hover:text-white/80 transition-colors duration-500">
-            {textSplit(
-              "From beginners to advanced athletes, my mission is to create an environment where effort meets purpose. Every transformation story inspires me to push harder, coach better, and lead by example — because fitness is not a destination, it is a way of life."
-            )}
-          </p>
+          {/* RIGHT */}
+          <div className="space-y-8">
+            <p className="text-base leading-relaxed text-white/70 hover:text-white/90 transition-colors duration-500">
+              {textSplit(
+                "I believe true fitness is a balance of physical strength, mental resilience, and lifestyle discipline. Using modern training methods, functional workouts, and personalized programs, I help individuals reshape their bodies and redefine their limits. My coaching philosophy is rooted in real results, sustainable growth, and long-term transformation."
+              )}
+            </p>
 
-          {/* ICON ROW */}
-          <div className="story-fade flex items-center gap-6 pt-6 text-red-600/60 group cursor-default">
-            <Dumbbell size={28} className="group-hover:text-red-600 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300" />
-            {/* <Flame size={26} /> */}
-            <span className="text-xs uppercase tracking-widest text-white/50 group-hover:text-white transition-colors duration-300">
-              Strength · Discipline · Consistency
-            </span>
+            <p className="text-base leading-relaxed text-white/70 hover:text-white/90 transition-colors duration-500">
+              {textSplit(
+                "From beginners to advanced athletes, my mission is to create an environment where effort meets purpose. Every transformation story inspires me to push harder, coach better, and lead by example — because fitness is not a destination, it is a way of life."
+              )}
+            </p>
+
+            {/* ICON ROW */}
+            <div className="story-fade flex items-center gap-4 pt-4 border-t border-white/10 text-red-600/80 group cursor-default">
+              <Dumbbell size={24} className="group-hover:text-red-500 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300" />
+              <span className="text-xs uppercase tracking-[0.22em] text-white/60 group-hover:text-white transition-colors duration-300">
+                Strength · Discipline · Consistency
+              </span>
+            </div>
           </div>
         </div>
       </div>

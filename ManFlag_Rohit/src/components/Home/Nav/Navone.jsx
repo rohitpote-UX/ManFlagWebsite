@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 
 const Navone = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const navRef = useRef(null);
   const logoRef = useRef(null);
   const menuRef = useRef([]);
@@ -152,65 +154,73 @@ const Navone = () => {
     { name: "HOME", path: "/" },
     { name: "ABOUT", path: "/about" },
     { name: "WORKS", path: "/works" },
-    { name: "Gallery", path: "/Gallery" },
+    { name: "GALLERY", path: "/Gallery" },
     { name: "CONTACT", path: "/contact" },
   ];
 
   const scrollToBookCall = () => {
-  const section = document.getElementById("book-call");
-  if (section) {
-    section.scrollIntoView({ behavior: "smooth" });
-  }
-};
+    const section = document.getElementById("book-call");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/BookCall");
+    }
+  };
 
   return (
     <>
       <nav
         ref={navRef}
-        className="fixed top-0 left-0 w-full h-[70px] md:h-[90px]
+        className="fixed top-0 left-0 w-full h-[72px] md:h-[88px] z-40
         flex items-center justify-between
-        px-4 sm:px-6 md:px-16
+        px-5 sm:px-8 md:px-12 lg:px-16
         border-b border-white/10
-        backdrop-blur-3xl"
+        bg-black/45 backdrop-blur-2xl"
       >
         {/* LOGO */}
-        <div ref={logoRef} className="flex items-center gap-3 cursor-pointer">
-          <div className="w-7 h-7 md:w-10 md:h-10 bg-white rounded-full" >
-            <img src='../../../public/Images/GYM2.png' alt="" className="w-full h-full object-cover rounded-full border border-red-600" />
+        <Link to="/" ref={logoRef} className="flex items-center gap-3 cursor-pointer">
+          <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full overflow-hidden border border-red-600">
+            <img src="/Images/GYM2.png" alt="ManFlag Logo" className="w-full h-full object-cover" />
           </div>
 
-          <span className="text-sm md:text-lg font-semibold tracking-widest font-[t3]">
-            <span className="text-red-600"> MAN</span>FLAG
+          <span className="text-sm md:text-lg font-semibold tracking-[0.22em] font-[t3] text-white">
+            <span className="text-red-600">MAN</span>FLAG
           </span>
-        </div>
+        </Link>
 
         {/* DESKTOP MENU */}
-        <div className="hidden md:flex gap-10 lg:gap-14 text-sm tracking-widest text-white/70">
-          {menuItems.map((item, i) => (
-            <Link
-              to={item.path}
-              key={i}
-              onMouseEnter={() => handleMenuEnter(i)}
-              onMouseLeave={() => handleMenuLeave(i)}
-              className="relative flex items-center gap-2 cursor-pointer group"
-            >
-              <span ref={(el) => (menuRef.current[i] = el)}>
-                {item.name}
-              </span>
-
-              <span
-                ref={(el) => (arrowRef.current[i] = el)}
-                className="opacity-0 -translate-x-2"
+        <div className="hidden md:flex items-center gap-8 lg:gap-12 text-xs lg:text-sm tracking-[0.2em] text-white/75">
+          {menuItems.map((item, i) => {
+            const isActive = location.pathname.toLowerCase() === item.path.toLowerCase();
+            return (
+              <Link
+                to={item.path}
+                key={i}
+                onMouseEnter={() => handleMenuEnter(i)}
+                onMouseLeave={() => handleMenuLeave(i)}
+                className={`relative flex items-center gap-2 cursor-pointer group transition-colors ${
+                  isActive ? "text-white font-semibold" : "hover:text-white"
+                }`}
               >
-                →
-              </span>
+                <span ref={(el) => (menuRef.current[i] = el)}>
+                  {item.name}
+                </span>
 
-              <span
-                className="absolute left-0 -bottom-2 w-0 h-[1px] bg-white
-                transition-all duration-300 group-hover:w-full"
-              />
-            </Link>
-          ))}
+                <span
+                  ref={(el) => (arrowRef.current[i] = el)}
+                  className="opacity-0 -translate-x-2 text-red-500"
+                >
+                  →
+                </span>
+
+                <span
+                  className={`absolute left-0 -bottom-2 h-[1px] bg-red-600 transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </div>
 
         {/* CTA */}
@@ -219,12 +229,12 @@ const Navone = () => {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           onClick={scrollToBookCall}
-          className="hidden md:flex text-xs md:text-sm tracking-widest
-        items-center gap-3
-  border border-white/20
-  px-4 md:px-6 py-2
-  hover:border-white
-  transition-all duration-300"
+          className="hidden md:flex text-xs tracking-[0.2em] font-semibold
+          items-center gap-3 text-white cursor-pointer
+          border border-white/25 rounded-full
+          px-5 lg:px-6 py-2.5
+          hover:border-red-600 hover:bg-red-600
+          transition-all duration-300"
         >
           BOOK A CALL →
         </button>

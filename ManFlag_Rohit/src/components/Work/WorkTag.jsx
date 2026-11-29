@@ -59,7 +59,7 @@ const WorkTag = () => {
           style={{ willChange: 'transform, opacity' }}
         >
           <img 
-            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop" 
+            src="/Images/editorial-strength-coach.jpg" 
             alt="Transforming Bodies" 
             className="w-full h-full object-cover grayscale blur-[2px] hover:blur-none hover:grayscale-0 transition-all duration-700" 
           />

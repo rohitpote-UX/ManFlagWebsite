@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Phone, Dumbbell, Flame } from "lucide-react";
 import { submitBooking } from "../../api/api";
 
 const goals = [
@@ -69,25 +70,43 @@ const BookCall = () => {
     };
 
     return (
-        <section id="book-call" className="w-full px-4 py-28 bg-white">
+        <section id="book-call" className="w-full px-6 md:px-12 lg:px-16 py-24 lg:py-32 bg-white text-black">
             
-            <div className="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-24">
+            <div className="max-w-[1280px] mx-auto grid md:grid-cols-2 gap-14 lg:gap-24 items-start">
 
                 {/* LEFT SIDE */}
                 <div className="font-[t1]">
-                    <h2 className="text-[3vw] font-bold leading-[1.1]">
+                    <p className="text-xs uppercase tracking-[0.28em] text-red-600 font-semibold mb-4">
+                        • CONSULTATION
+                    </p>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
                         Book Your <span className="text-red-600">Fitness Call</span>
                     </h2>
 
-                    <p className="mt-6 text-black/60 max-w-[420px] leading-relaxed">
+                    <p className="mt-6 text-base text-black/65 max-w-[440px] leading-relaxed">
                         Schedule a quick consultation call to discuss your fitness goals,
                         training plan and transformation strategy.
                     </p>
 
-                    <div className="mt-12 space-y-4 text-sm text-black/70">
-                        <p>📞 20 minute strategy session</p>
-                        <p>🏋 Personalized fitness roadmap</p>
-                        <p>🔥 Body transformation guidance</p>
+                    <div className="mt-12 space-y-5 text-sm text-black/80 font-medium">
+                        <div className="flex items-center gap-3.5">
+                            <span className="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+                                <Phone size={16} />
+                            </span>
+                            <span>20 minute strategy session</span>
+                        </div>
+                        <div className="flex items-center gap-3.5">
+                            <span className="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+                                <Dumbbell size={16} />
+                            </span>
+                            <span>Personalized fitness roadmap</span>
+                        </div>
+                        <div className="flex items-center gap-3.5">
+                            <span className="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+                                <Flame size={16} />
+                            </span>
+                            <span>Body transformation guidance</span>
+                        </div>
                     </div>
                 </div>
 

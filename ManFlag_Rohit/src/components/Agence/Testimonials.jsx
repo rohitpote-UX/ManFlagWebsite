@@ -88,19 +88,21 @@ const Testimonial = () => {
     <section ref={containerRef} className="w-full bg-black text-white border-t border-red-900 overflow-hidden">
 
       {/* TITLE ROW */}
-      <div className="border-b border-red-900 px-6 md:px-10 py-10 grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-0">
+      <div className="border-b border-red-900 px-6 md:px-12 lg:px-16 py-12 lg:py-16 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-0">
         <div className="col-span-1 md:col-span-2 test-anim">
-          <h1 className="text-[12vw] sm:text-[10vw] md:text-[6rem] font-extrabold leading-none font-[j]">
+          <p className="text-xs uppercase tracking-[0.28em] text-red-500 font-semibold mb-3">
+            • CLIENT STORIES
+          </p>
+          <h1 className="text-[12vw] sm:text-[9vw] md:text-[5rem] lg:text-[6rem] font-extrabold leading-none font-[j]">
             Testimonials
           </h1>
         </div>
 
         <div className="col-span-1 md:col-span-2 flex items-start md:items-end md:justify-end test-anim">
-          <p className="text-xs sm:text-sm md:text-md tracking-[0.2em] md:tracking-[0.35em] text-red-500 uppercase w-full md:w-[30vw] font-[m1] transition-all duration-300 hover:grayscale-0 border-t p-3 border-white">
-            <span className="text-red-600/60 transition-colors duration-300 hover:text-red-600">Transforming Aspirations Into Achievements </span>
-            <span className="text-red-600/70 transition-colors duration-300 hover:text-red-600">Turning Vision Into Reality </span>
-            <span className="text-red-600/80 transition-colors duration-300 hover:text-red-600">Shaping Ideas Into Impact </span>
-            <span className="text-red-600/90 transition-colors duration-300 hover:text-red-600">Building Strength Through Dedication </span>
+          <p className="text-xs sm:text-sm tracking-[0.2em] text-red-500 uppercase max-w-md font-[m1] transition-all duration-300 border-t pt-4 border-white/20 leading-relaxed">
+            <span className="text-red-600/70 transition-colors duration-300 hover:text-red-500">Transforming Aspirations Into Achievements · </span>
+            <span className="text-red-600/80 transition-colors duration-300 hover:text-red-500">Turning Vision Into Reality · </span>
+            <span className="text-red-600/90 transition-colors duration-300 hover:text-red-500">Building Strength Through Dedication</span>
           </p>
         </div>
       </div>
@@ -110,41 +112,47 @@ const Testimonial = () => {
 
         {/* IMAGE */}
         <div className="border-b md:border-b-0 md:border-r border-red-900 p-6 md:p-8 group overflow-hidden">
-          <div className="relative overflow-hidden rounded-lg shadow-2xl">
+          <div className="relative overflow-hidden rounded-xl shadow-2xl">
             <img
               src={currentStory.image}
               alt={currentStory.name}
+              loading="lazy"
               className="w-full h-[420px] object-cover grayscale transition-transform duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
             />
             {/* GRADIENT OVERLAY */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
 
-            <div className="absolute top-4 left-4 text-xs tracking-widest text-white tracking-[0.2em] bg-red-600 px-3 py-1 rounded-sm shadow-md font-bold">
+            <div className="absolute top-4 left-4 text-[11px] text-white tracking-[0.2em] bg-red-600 px-3 py-1 rounded-sm shadow-md font-bold">
               {currentStory.tag}
             </div>
 
             <div className="absolute bottom-6 left-6 z-10">
               <p className="text-lg font-bold tracking-wide drop-shadow-md">{currentStory.name}</p>
-              <p className="text-xs text-red-400 uppercase tracking-widest font-semibold">{currentStory.title}</p>
+              <p className="text-xs text-red-400 uppercase tracking-widest font-semibold mt-0.5">{currentStory.title}</p>
             </div>
           </div>
         </div>
 
         {/* QUOTE */}
-        <div className="col-span-1 md:col-span-2 border-b md:border-b-0 md:border-r border-red-900 p-8 md:p-12 flex flex-col justify-between group">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl leading-snug md:leading-tight font-semibold max-w-2xl font-[M2] tracking-wide relative transform transition-transform duration-500 group-hover:translate-x-2">
-            <span className="text-red-600 text-6xl absolute -top-8 -left-4 opacity-40 font-serif">"</span>
+        <div className="col-span-1 md:col-span-2 border-b md:border-b-0 md:border-r border-red-900 p-8 md:p-12 lg:p-14 flex flex-col justify-between group">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl leading-snug md:leading-tight font-semibold max-w-2xl font-[M2] tracking-wide relative pl-6 transform transition-transform duration-500 group-hover:translate-x-1">
+            <span className="text-red-600 text-6xl absolute -top-5 -left-1 opacity-50 font-serif select-none">"</span>
             {currentStory.quote}
           </h2>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-12 gap-6 sm:gap-0">
-            <p className="text-xs text-red-500 tracking-[0.2em] font-bold">
-              VERIFIED TESTIMONIAL
-            </p>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-12 gap-6 sm:gap-0 pt-6 border-t border-white/10">
+            <div className="flex items-center gap-4">
+              <p className="text-xs text-red-500 tracking-[0.2em] font-bold">
+                VERIFIED TESTIMONIAL
+              </p>
+              <span className="text-xs text-white/40 tracking-widest">
+                {String(currentIndex + 1).padStart(2, "0")} / {String(clientStories.length).padStart(2, "0")}
+              </span>
+            </div>
 
             <button
               onClick={handleNext}
-              className="border border-red-600 px-8 py-3 text-xs tracking-widest font-bold hover:bg-red-600 hover:scale-105 hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(220,38,38,0.4)]"
+              className="border border-red-600 rounded-full px-7 py-3 text-xs tracking-[0.2em] font-bold hover:bg-red-600 hover:scale-105 hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(220,38,38,0.4)] cursor-pointer"
             >
               NEXT STORY →
             </button>
@@ -153,12 +161,12 @@ const Testimonial = () => {
 
         {/* VISUAL ACCENT */}
         <div className="hidden md:flex items-center justify-center p-8 group">
-          <div className="w-full h-[420px] border border-red-900 flex items-center justify-center overflow-hidden rounded-lg shadow-lg relative border-white/10">
+          <div className="w-full h-[420px] border border-red-900/60 flex items-center justify-center overflow-hidden rounded-xl shadow-lg relative">
 
             <video
               ref={videoRef}
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-80 group-hover:opacity-100"
-              src="../../../public/Images/9-16.mp4"
+              src="/Images/9-16.mp4"
               autoPlay
               loop
               muted

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Navone from "../Home/Nav/Navone";
+import Footer from "../Home/Footer";
 
 // Direct imports to bypass Vite dynamic string path evaluation issues in standard templates
 import img1 from "../../../public/Images/Transformation1.jpeg";
@@ -18,6 +20,8 @@ import img12 from "../../../public/Images/GYM7.jpeg";
 import img13 from "../../../public/Images/Transformation7.jpeg";
 import img14 from "../../../public/Images/GYM8.jpeg";
 import img15 from "../../../public/Images/Transformation8.jpeg";
+import img16 from "../../../public/Images/editorial-gym-floor.jpg";
+import img17 from "../../../public/Images/editorial-strength-coach.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,6 +41,8 @@ const galleryImages = [
   { src: img13, alt: "Transformation 7", label: "MUSCLE GAIN" },
   { src: img14, alt: "Gym Session 7", label: "PERSONAL TRAINING" },
   { src: img15, alt: "Transformation 8", label: "FAT LOSS" },
+  { src: img16, alt: "ManFlag Training Floor", label: "TRAINING ARENA" },
+  { src: img17, alt: "Strength Coaching", label: "STRENGTH COACHING" },
 ];
 
 export default function Gallery() {
@@ -106,7 +112,9 @@ export default function Gallery() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="gallery-section w-full min-h-screen bg-white text-black px-6 md:px-10 lg:px-16 py-24 lg:py-36 overflow-hidden font-sans">
+    <>
+      <Navone />
+      <section ref={sectionRef} className="gallery-section w-full min-h-screen bg-white text-black px-6 md:px-12 lg:px-16 pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden font-sans">
       
       {/* HEADER SECTION */}
       <div className="gallery-header max-w-7xl mx-auto flex flex-col items-center text-center mb-20 lg:mb-32">
@@ -151,5 +159,7 @@ export default function Gallery() {
       </div>
 
     </section>
+    <Footer />
+    </>
   );
 }

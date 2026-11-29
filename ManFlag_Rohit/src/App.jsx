@@ -14,7 +14,7 @@ import Gallery from './components/Pages/Gallery'
 const App = () => {
   return (
     <Router>
-      <div className="cursor-pointer">
+      <div className="min-h-screen bg-black text-white">
         {/* Global Components */}
         {/* <Cursor /> */}
         <SmoothScroll />
