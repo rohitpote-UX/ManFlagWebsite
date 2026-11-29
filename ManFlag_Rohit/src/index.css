@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: m1;
+    src: url(..//public/Fonts/M1.otf);
+}
+@font-face {
+    font-family: m1;
+    src: url(..//public/Fonts/M2.otf);
+}
+
+
+@font-face {
+    font-family: Casta1;
+    src: url(..//public/Fonts/Casta1.otf);
+}
+@font-face {
+    font-family: Casta2;
+    src: url(..//public/Fonts/Casta2.otf);
+}
+@font-face {
+    font-family: t;
+    src: url(..//public/Fonts/t.ttf);
+}
+@font-face {
+    font-family: t2;
+    src: url(..//public/Fonts/t2.ttf);
+}
+
+
+@font-face {
+    font-family: t3;
+    src: url(..//public/Fonts/t3.ttf);
+}
+@font-face {
+    font-family: j;
+    src: url(..//public/Fonts/j.otf);
+}
+@font-face {
+    font-family: j2;
+    src: url(..//public/Fonts/j2.otf);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: marquee 20s linear infinite;
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
