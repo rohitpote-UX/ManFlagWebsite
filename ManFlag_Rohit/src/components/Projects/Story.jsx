@@ -60,6 +60,9 @@ export default function Story() {
       <div className="absolute inset-0 bg-gradient-to-br from-red-900/20 via-black to-black pointer-events-none" />
 
       <div className="relative max-w-[1440px] mx-auto">
+        <p className="story-fade text-[11px] uppercase tracking-[0.28em] text-red-500 font-semibold mb-4">
+          [ 03 ] — THE FOUNDER
+        </p>
         {/* HEADER */}
         <div className="flex justify-between items-start">
           <h1 className="text-[16vw] lg:text-[12vw] leading-none font-extrabold tracking-tight text-white/85 font-[t2] transition-transform duration-700 hover:scale-[1.01] origin-left cursor-default">

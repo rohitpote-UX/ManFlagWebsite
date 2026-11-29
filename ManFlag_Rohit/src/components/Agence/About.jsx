@@ -66,6 +66,15 @@ const About = () => {
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 py-20 lg:py-28 relative z-10">
 
+        {/* EDITORIAL SECTION INDEX */}
+        <div className="flex items-center justify-between text-[11px] tracking-[0.28em] uppercase text-white/50 pb-6 mb-2 border-b border-white/10">
+          <span className="flex items-center gap-3">
+            <span className="text-red-500 font-semibold">[ 01 ]</span>
+            <span>THE FOUNDATION</span>
+          </span>
+          <span className="hidden sm:inline">KUSUR / KARAD — EST. 2018</span>
+        </div>
+
         {/* TOP STACK CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#1a1a1a] rounded-t-2xl overflow-hidden">
 

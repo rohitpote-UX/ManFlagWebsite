@@ -3,12 +3,13 @@ import gsap from "gsap";
 import Navone from "./Nav/Navone";
 import HeadTag from "./HeadTag";
 import D2 from "../../../public/Images/D2.jpeg";
-import { Play } from "lucide-react";
+import { Play, X } from "lucide-react";
 
 const HomeLanding = () => {
   const cardsRef = useRef([]);
   const containerRef = useRef(null);
   const desktopImageRef = useRef(null);
+  const [reelOpen, setReelOpen] = useState(false);
 
   // MOBILE ANIMATION STATES & REFS
   const [isPlaying, setIsPlaying] = useState(false);
@@ -62,10 +63,10 @@ const HomeLanding = () => {
       stagger: 0.2
     });
 
-    // Subtle float for Desktop Hero Image
+    // Subtle float & mouse parallax for Desktop Hero Image
     if (desktopImageRef.current) {
       gsap.to(desktopImageRef.current, {
-        y: "-=20",
+        y: "-=16",
         duration: 4,
         repeat: -1,
         yoyo: true,
@@ -73,6 +74,24 @@ const HomeLanding = () => {
       });
     }
 
+    const container = containerRef.current;
+    let handleMouseMove;
+    if (container && desktopImageRef.current) {
+      const xTo = gsap.quickTo(desktopImageRef.current, "x", { duration: 0.8, ease: "power3.out" });
+      const rotYTo = gsap.quickTo(desktopImageRef.current, "rotationY", { duration: 0.8, ease: "power3.out" });
+      handleMouseMove = (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        xTo(nx * -18);
+        rotYTo(nx * 4);
+      };
+      container.addEventListener("mousemove", handleMouseMove);
+    }
+
+    return () => {
+      if (container && handleMouseMove) {
+        container.removeEventListener("mousemove", handleMouseMove);
+      }
+    };
   }, []);
 
   // MOBILE STACK ANIMATION LOGIC
@@ -158,25 +177,78 @@ const HomeLanding = () => {
 
       {/* DESKTOP IMAGE */}
       <div
-        className="absolute right-[5%] lg:right-[7%] top-[16%] z-10 hidden md:block"
+        className="absolute right-[5%] lg:right-[7%] top-[15%] z-10 hidden md:block perspective-1000"
         ref={desktopImageRef}
       >
-        <div className="relative w-[52vw] lg:w-[42vw] h-[64vh] lg:h-[76vh] rounded-2xl overflow-hidden border border-white/15 shadow-[0_30px_90px_rgba(193,18,31,0.3)] group">
+        <div className="relative w-[50vw] lg:w-[41vw] h-[64vh] lg:h-[76vh] rounded-2xl overflow-hidden border border-white/15 shadow-[0_35px_100px_rgba(193,18,31,0.35)] group">
           <img
             src={D2}
             alt="ManFlag Fitness Training"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
-          <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/80">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+
+          {/* TOP RIGHT FILM TRIGGER */}
+          <button
+            onClick={() => setReelOpen(true)}
+            className="absolute top-5 right-5 bg-black/60 hover:bg-red-600 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 flex items-center gap-2.5 text-[10px] tracking-[0.22em] uppercase text-white transition-all duration-300 cursor-pointer"
+          >
+            <Play size={12} fill="currentColor" />
+            <span>WATCH FILM</span>
+          </button>
+
+          <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/85">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
+              <span className="w-2 h-2 rounded-full bg-red-600 inline-block animate-pulse" />
               EST. 2018
             </span>
             <span>KUSUR / KARAD</span>
           </div>
         </div>
+
+        {/* FLOATING GLASS METRIC PILL */}
+        <div className="hidden lg:flex items-center gap-6 absolute -bottom-5 -left-10 bg-black/75 backdrop-blur-xl border border-white/15 rounded-2xl px-6 py-4 shadow-2xl">
+          <div>
+            <p className="text-xl font-extrabold text-white leading-none font-[M1]">500+</p>
+            <p className="text-[9px] tracking-[0.22em] uppercase text-white/55 mt-1">MEMBERS</p>
+          </div>
+          <div className="w-[1px] h-7 bg-white/15" />
+          <div>
+            <p className="text-xl font-extrabold text-red-500 leading-none font-[M1]">350+</p>
+            <p className="text-[9px] tracking-[0.22em] uppercase text-white/55 mt-1">TRANSFORMATIONS</p>
+          </div>
+        </div>
       </div>
+
+      {/* DESKTOP FILM REEL MODAL */}
+      {reelOpen && (
+        <div
+          onClick={() => setReelOpen(false)}
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md aspect-[9/16] max-h-[85vh] rounded-2xl overflow-hidden border border-white/20 shadow-[0_0_80px_rgba(220,38,38,0.3)] bg-black"
+          >
+            <button
+              onClick={() => setReelOpen(false)}
+              aria-label="Close video"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 border border-white/20 flex items-center justify-center text-white hover:bg-red-600 transition-colors cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+            <video
+              src="/Images/9-16.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      )}
 
       {/* MOBILE IMAGE / VIDEO STACK ANIMATION */}
       <div className="md:hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 px-4 w-full flex justify-center h-[35vh]">

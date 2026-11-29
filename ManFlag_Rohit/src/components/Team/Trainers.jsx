@@ -89,8 +89,14 @@ const Trainers = () => {
         </div>
 
         {/* TITLE BLOCK */}
-        <div className="trainer-card flex items-center justify-center border border-neutral-800 rounded-2xl p-6 text-red-600 font-[t3] hover:bg-neutral-900/70 transition-all duration-300 hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.1)] group cursor-default">
-          <h2 className="text-2xl lg:text-3xl font-bold text-center tracking-wide group-hover:scale-105 transition-transform duration-300">
+        <div className="trainer-card relative flex items-center justify-center border border-neutral-800 rounded-2xl p-6 text-red-600 font-[t3] hover:bg-neutral-900/70 transition-all duration-500 hover:border-red-600/50 hover:shadow-[0_0_30px_rgba(220,38,38,0.15)] group cursor-default overflow-hidden">
+          <img
+            src="/Images/editorial-strength-coach.jpg"
+            alt="Personal Trainers"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-25 transition-opacity duration-700 pointer-events-none"
+          />
+          <h2 className="relative z-10 text-2xl lg:text-3xl font-bold text-center tracking-wide group-hover:scale-105 group-hover:text-white transition-all duration-300">
             Personal Trainers
           </h2>
         </div>

@@ -37,7 +37,7 @@ const TeamMain = () => {
       {/* LEFT SIDE */}
       <div className="w-full md:w-2/3 team-fade">
         <p className="text-red-500 tracking-[0.28em] uppercase text-xs font-semibold mb-4 md:mb-6">
-          • FITNESS PROGRAMS
+          [ 02 ] — FITNESS PROGRAMS
         </p>
 
         <h1 className="text-[14vw] sm:text-[11vw] md:text-[84px] lg:text-[116px] leading-[0.9] font-extrabold uppercase text-red-600 font-[t2] tracking-tight">

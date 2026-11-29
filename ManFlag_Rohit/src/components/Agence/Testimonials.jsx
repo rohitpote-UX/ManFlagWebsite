@@ -91,7 +91,7 @@ const Testimonial = () => {
       <div className="border-b border-red-900 px-6 md:px-12 lg:px-16 py-12 lg:py-16 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-0">
         <div className="col-span-1 md:col-span-2 test-anim">
           <p className="text-xs uppercase tracking-[0.28em] text-red-500 font-semibold mb-3">
-            • CLIENT STORIES
+            [ 04 ] — CLIENT VOICES
           </p>
           <h1 className="text-[12vw] sm:text-[9vw] md:text-[5rem] lg:text-[6rem] font-extrabold leading-none font-[j]">
             Testimonials
@@ -141,13 +141,20 @@ const Testimonial = () => {
           </h2>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-12 gap-6 sm:gap-0 pt-6 border-t border-white/10">
-            <div className="flex items-center gap-4">
-              <p className="text-xs text-red-500 tracking-[0.2em] font-bold">
-                VERIFIED TESTIMONIAL
-              </p>
-              <span className="text-xs text-white/40 tracking-widest">
-                {String(currentIndex + 1).padStart(2, "0")} / {String(clientStories.length).padStart(2, "0")}
-              </span>
+            <div className="flex items-center gap-3">
+              {clientStories.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`text-xs tracking-widest px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+                    idx === currentIndex
+                      ? "border-red-600 bg-red-600 text-white font-bold"
+                      : "border-white/15 text-white/45 hover:border-white/40 hover:text-white"
+                  }`}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </button>
+              ))}
             </div>
 
             <button

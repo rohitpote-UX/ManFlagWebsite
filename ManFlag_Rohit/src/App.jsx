@@ -16,7 +16,7 @@ const App = () => {
     <Router>
       <div className="min-h-screen bg-black text-white">
         {/* Global Components */}
-        {/* <Cursor /> */}
+        <Cursor />
         <SmoothScroll />
 
         {/* Routes */}

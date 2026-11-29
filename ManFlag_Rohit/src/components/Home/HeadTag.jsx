@@ -85,6 +85,12 @@ const HeadTag = () => {
         CERTIFIED PRO EXPERT
       </div>
 
+      {/* SCROLL INDICATOR */}
+      <div className="hidden md:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+        <span className="text-[9px] tracking-[0.35em] uppercase text-white/50 font-sans">SCROLL</span>
+        <span className="w-[1px] h-7 bg-gradient-to-b from-red-600 to-transparent animate-pulse" />
+      </div>
+
     </div>
   );
 };
