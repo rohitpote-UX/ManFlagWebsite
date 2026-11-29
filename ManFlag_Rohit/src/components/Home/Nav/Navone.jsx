@@ -1,162 +1,88 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
+
+const menuItems = [
+  { num: "01", name: "HOME", path: "/" },
+  { num: "02", name: "ABOUT", path: "/about" },
+  { num: "03", name: "WORKS", path: "/works" },
+  { num: "04", name: "GALLERY", path: "/Gallery" },
+  { num: "05", name: "CONTACT", path: "/contact" },
+];
 
 const Navone = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const navRef = useRef(null);
-  const logoRef = useRef(null);
-  const menuRef = useRef([]);
-  const arrowRef = useRef([]);
-  const btnRef = useRef(null);
 
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef(null);
+  const btnRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const mobileLinksRef = useRef([]);
 
-  // TOGGLE MOBILE MENU WITH GSAP
-  const toggleMobileMenu = () => {
-    setMobileOpen(!mobileOpen);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    if (!mobileOpen) {
-      // Open Menu Animation
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        navRef.current,
+        { y: -40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", delay: 0.15 }
+      );
+    }, navRef);
+    return () => ctx.revert();
+  }, []);
+
+  const toggleMobileMenu = () => {
+    const next = !mobileOpen;
+    setMobileOpen(next);
+
+    if (next) {
       gsap.to(mobileMenuRef.current, {
-        top: "0",
-        duration: 0.8,
+        yPercent: 100,
+        duration: 0.75,
         ease: "power4.inOut",
       });
       gsap.fromTo(
         mobileLinksRef.current,
-        { y: 80, rotate: 10, opacity: 0 },
+        { y: 60, opacity: 0 },
         {
           y: 0,
-          rotate: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
+          duration: 0.7,
+          stagger: 0.08,
           ease: "power4.out",
-          delay: 0.4,
+          delay: 0.3,
         }
       );
     } else {
-      // Close Menu Animation
       gsap.to(mobileMenuRef.current, {
-        top: "-100vh",
-        duration: 0.8,
+        yPercent: 0,
+        duration: 0.7,
         ease: "power4.inOut",
       });
     }
   };
 
-  const handleMouseMove = (e) => {
+  const handleMagneticMove = (e) => {
     const btn = btnRef.current;
+    if (!btn) return;
     const rect = btn.getBoundingClientRect();
-
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-
-    gsap.to(btn, {
-      x: x * 0.2,
-      y: y * 0.2,
-      duration: 0.4,
-      ease: "power3.out",
-    });
+    gsap.to(btn, { x: x * 0.22, y: y * 0.22, duration: 0.35, ease: "power3.out" });
   };
 
-  const handleMouseLeave = () => {
-    gsap.to(btnRef.current, {
-      x: 0,
-      y: 0,
-      duration: 0.4,
-      ease: "power3.out",
-    });
+  const handleMagneticLeave = () => {
+    gsap.to(btnRef.current, { x: 0, y: 0, duration: 0.45, ease: "elastic.out(1, 0.5)" });
   };
-
-  // NAV MENU HOVER
-  const handleMenuEnter = (i) => {
-    gsap.to(menuRef.current[i], {
-      x: 8,
-      duration: 0.3,
-      ease: "power3.out",
-    });
-
-    gsap.to(arrowRef.current[i], {
-      x: 0,
-      opacity: 1,
-      duration: 0.3,
-      ease: "power3.out",
-    });
-  };
-
-  const handleMenuLeave = (i) => {
-    gsap.to(menuRef.current[i], {
-      x: 0,
-      duration: 0.3,
-      ease: "power3.out",
-    });
-
-    gsap.to(arrowRef.current[i], {
-      x: -10,
-      opacity: 0,
-      duration: 0.3,
-      ease: "power3.out",
-    });
-  };
-
-  useEffect(() => {
-    const tl = gsap.timeline({ delay: 0.2 });
-
-    tl.fromTo(
-      navRef.current,
-      { y: -80, opacity: 0, filter: "blur(10px)" },
-      {
-        y: 0,
-        opacity: 1,
-        filter: "blur(0px)",
-        duration: 1,
-        ease: "expo.out",
-      }
-    )
-      .fromTo(
-        logoRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-        "-=0.7"
-      )
-      .fromTo(
-        menuRef.current,
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.12,
-          duration: 0.6,
-          ease: "power3.out",
-        },
-        "-=0.6"
-      )
-      .fromTo(
-        btnRef.current,
-        { scale: 0.8, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.6,
-          ease: "back.out(1.7)",
-        },
-        "-=0.4"
-      );
-  }, []);
-
-  const menuItems = [
-    { name: "HOME", path: "/" },
-    { name: "ABOUT", path: "/about" },
-    { name: "WORKS", path: "/works" },
-    { name: "GALLERY", path: "/Gallery" },
-    { name: "CONTACT", path: "/contact" },
-  ];
 
   const scrollToBookCall = () => {
     const section = document.getElementById("book-call");
@@ -169,131 +95,168 @@ const Navone = () => {
 
   return (
     <>
-      <nav
+      <header
         ref={navRef}
-        className="fixed top-0 left-0 w-full h-[72px] md:h-[88px] z-40
-        flex items-center justify-between
-        px-5 sm:px-8 md:px-12 lg:px-16
-        border-b border-white/10
-        bg-black/45 backdrop-blur-2xl"
+        className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${
+          scrolled
+            ? "py-3 md:py-4 px-4 sm:px-8 md:px-12 lg:px-16"
+            : "py-4 md:py-6 px-4 sm:px-8 md:px-12 lg:px-16"
+        }`}
       >
-        {/* LOGO */}
-        <Link to="/" ref={logoRef} className="flex items-center gap-3 cursor-pointer">
-          <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full overflow-hidden border border-red-600">
-            <img src="/Images/GYM2.png" alt="ManFlag Logo" className="w-full h-full object-cover" />
-          </div>
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+          {/* LEFT: BRAND + LIVE STATUS */}
+          <Link
+            to="/"
+            className="flex items-center gap-3 bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/12 rounded-full pl-2 pr-4 py-1.5 hover:border-white/25 transition-colors cursor-pointer"
+          >
+            <div className="w-8 h-8 rounded-full overflow-hidden border border-red-600/80 shrink-0 bg-black">
+              <img
+                src="/Images/GYM2.png"
+                alt="ManFlag Logo"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs sm:text-sm font-extrabold tracking-[0.22em] text-white font-sans">
+                <span className="text-red-600">MAN</span>FLAG
+              </span>
+              <span className="hidden xl:inline-flex items-center gap-1.5 text-[9px] tracking-[0.2em] uppercase text-white/50 border-l border-white/15 pl-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+                EST. 2018
+              </span>
+            </div>
+          </Link>
 
-          <span className="text-sm md:text-lg font-semibold tracking-[0.22em] font-[t3] text-white">
-            <span className="text-red-600">MAN</span>FLAG
-          </span>
-        </Link>
+          {/* CENTER: AWWWARDS FLOATING PILL NAVIGATION */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-1 bg-[#0a0a0a]/85 backdrop-blur-2xl border border-white/12 rounded-full p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+          >
+            {menuItems.map((item) => {
+              const isActive =
+                location.pathname.toLowerCase() === item.path.toLowerCase();
 
-        {/* DESKTOP MENU */}
-        <div className="hidden md:flex items-center gap-8 lg:gap-12 text-xs lg:text-sm tracking-[0.2em] text-white/75">
-          {menuItems.map((item, i) => {
-            const isActive = location.pathname.toLowerCase() === item.path.toLowerCase();
-            return (
-              <Link
-                to={item.path}
-                key={i}
-                onMouseEnter={() => handleMenuEnter(i)}
-                onMouseLeave={() => handleMenuLeave(i)}
-                className={`relative flex items-center gap-2 cursor-pointer group transition-colors ${
-                  isActive ? "text-white font-semibold" : "hover:text-white"
-                }`}
-              >
-                <span ref={(el) => (menuRef.current[i] = el)}>
-                  {item.name}
-                </span>
-
-                <span
-                  ref={(el) => (arrowRef.current[i] = el)}
-                  className="opacity-0 -translate-x-2 text-red-500"
-                >
-                  →
-                </span>
-
-                <span
-                  className={`absolute left-0 -bottom-2 h-[1px] bg-red-600 transition-all duration-300 ${
-                    isActive ? "w-full" : "w-0 group-hover:w-full"
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`group relative px-4 lg:px-5 py-2 rounded-full text-[11px] tracking-[0.18em] font-medium transition-all duration-300 flex items-center gap-2 ${
+                    isActive
+                      ? "bg-red-600 text-white shadow-[0_0_20px_rgba(220,38,38,0.45)]"
+                      : "text-white/70 hover:text-white hover:bg-white/[0.06]"
                   }`}
-                />
-              </Link>
+                >
+                  <span
+                    className={`text-[9px] font-mono transition-colors ${
+                      isActive ? "text-white/85" : "text-red-500/75 group-hover:text-red-500"
+                    }`}
+                  >
+                    {item.num}
+                  </span>
+
+                  {/* DUAL-LAYER KINETIC TEXT ROLL */}
+                  <span className="relative overflow-hidden h-[15px] leading-[15px] inline-block">
+                    <span className="block transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-full">
+                      {item.name}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="block transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-full"
+                    >
+                      {item.name}
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* RIGHT: MAGNETIC CTA */}
+          <div className="flex items-center gap-3">
+            <button
+              ref={btnRef}
+              onMouseMove={handleMagneticMove}
+              onMouseLeave={handleMagneticLeave}
+              onClick={scrollToBookCall}
+              className="hidden md:flex items-center gap-3 bg-white text-black hover:bg-red-600 hover:text-white rounded-full pl-5 pr-2 py-1.5 text-[11px] font-bold tracking-[0.18em] uppercase transition-colors duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.4)] group cursor-pointer"
+            >
+              <span>BOOK A CALL</span>
+              <span className="w-7 h-7 rounded-full bg-black text-white group-hover:bg-white group-hover:text-red-600 flex items-center justify-center transition-all duration-300 group-hover:rotate-45">
+                <ArrowUpRight size={14} />
+              </span>
+            </button>
+
+            {/* MOBILE MENU TOGGLE */}
+            <button
+              onClick={toggleMobileMenu}
+              aria-label="Toggle navigation menu"
+              className="md:hidden flex items-center gap-2.5 bg-[#0a0a0a]/85 backdrop-blur-xl border border-white/15 rounded-full px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-white z-[60] relative cursor-pointer"
+            >
+              <span>{mobileOpen ? "CLOSE" : "MENU"}</span>
+              {mobileOpen ? (
+                <X size={15} className="text-red-500" />
+              ) : (
+                <span className="flex flex-col gap-[3px]">
+                  <span className="block w-4 h-[1.5px] bg-white" />
+                  <span className="block w-2.5 h-[1.5px] bg-red-600 ml-auto" />
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* MOBILE FULLSCREEN AWWWARDS MENU */}
+      <div
+        ref={mobileMenuRef}
+        className="fixed -top-[100vh] left-0 w-full h-[100vh] bg-[#070707] flex flex-col justify-between px-6 pt-28 pb-10 text-white md:hidden z-50 will-change-transform border-b border-white/10"
+      >
+        <div className="flex flex-col gap-3">
+          {menuItems.map((item, i) => {
+            const isActive =
+              location.pathname.toLowerCase() === item.path.toLowerCase();
+            return (
+              <div
+                key={item.path}
+                className="overflow-hidden border-b border-white/10 pb-3"
+              >
+                <Link
+                  to={item.path}
+                  onClick={toggleMobileMenu}
+                  ref={(el) => (mobileLinksRef.current[i] = el)}
+                  className={`flex items-baseline justify-between cursor-pointer transition-colors ${
+                    isActive ? "text-red-600" : "text-white hover:text-red-500"
+                  }`}
+                >
+                  <span className="text-[11vw] font-[Casta2] uppercase leading-none">
+                    {item.name}
+                  </span>
+                  <span className="text-xs font-mono tracking-widest text-white/45">
+                    [{item.num}]
+                  </span>
+                </Link>
+              </div>
             );
           })}
         </div>
 
-        {/* CTA */}
-        <button
-          ref={btnRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          onClick={scrollToBookCall}
-          className="hidden md:flex text-xs tracking-[0.2em] font-semibold
-          items-center gap-3 text-white cursor-pointer
-          border border-white/25 rounded-full
-          px-5 lg:px-6 py-2.5
-          hover:border-red-600 hover:bg-red-600
-          transition-all duration-300"
-        >
-          BOOK A CALL →
-        </button>
-
-        {/* MOBILE MENU BUTTON (HAMBURGER / CLOSE) */}
-        <button
-          onClick={toggleMobileMenu}
-          className="md:hidden flex items-center justify-center w-10 h-10 z-[60] relative"
-        >
-          {/* HAMBURGER (Visible when closed) */}
-          <div
-            className={`flex flex-col items-center justify-center gap-[6px] absolute transition-all duration-500 ${
-              mobileOpen ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100"
-            }`}
-          >
-            <span className="block w-6 h-[2px] bg-white transition-all duration-300 ease-in-out" />
-            <span className="block w-6 h-[2px] bg-white transition-all duration-300 ease-in-out" />
-          </div>
-
-          {/* CLOSE ICON (Visible when open) */}
-          <div
-            className={`absolute transition-all duration-500 flex items-center justify-center ${
-              mobileOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50"
-            }`}
-          >
-            <X size={28} className="text-white" />
-          </div>
-        </button>
-      </nav>
-
-      {/* MOBILE MENU FULLSCREEN (GSAP ANIMATED) */}
-      <div
-        ref={mobileMenuRef}
-        className="fixed top-[-100vh] left-0 w-full h-[100vh] bg-[#0a0a0a] flex flex-col items-center justify-center gap-6 pb-20 text-white tracking-widest md:hidden z-50 will-change-transform"
-      >
-        {menuItems.map((item, i) => (
-          <div key={i} className="overflow-hidden py-1">
-            <Link
-              to={item.path}
-              onClick={toggleMobileMenu}
-              ref={(el) => (mobileLinksRef.current[i] = el)}
-              className="block text-[12vw] font-[Casta2] cursor-pointer hover:text-red-600 transition-colors uppercase leading-none opacity-0 origin-left transform"
-            >
-              {item.name}
-            </Link>
-          </div>
-        ))}
-
-        <div className="overflow-hidden mt-8">
+        <div className="flex flex-col gap-6">
           <button
             onClick={() => {
               toggleMobileMenu();
               scrollToBookCall();
             }}
             ref={(el) => (mobileLinksRef.current[menuItems.length] = el)}
-            className="border border-white/20 px-8 py-4 text-sm hover:bg-white hover:text-black transition-all duration-300 opacity-0"
+            className="w-full flex items-center justify-between bg-red-600 text-white rounded-full px-6 py-4 text-xs font-bold tracking-[0.22em] uppercase"
           >
-            BOOK A CALL →
+            <span>BOOK A FITNESS CALL</span>
+            <ArrowUpRight size={18} />
           </button>
+
+          <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-white/45">
+            <span>MANFLAG FITNESS</span>
+            <span>KUSUR / KARAD, INDIA</span>
+          </div>
         </div>
       </div>
     </>
