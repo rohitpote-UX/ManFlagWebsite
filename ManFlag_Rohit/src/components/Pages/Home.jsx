@@ -8,7 +8,6 @@ import Story from "../Projects/Story";
 import Testimonials from "../Agence/Testimonials";
 import TeamMain from "../Team/TeamMain";
 import Footer from "../Home/Footer";
-import StackSection from "../3d/StackSection";
 import BookCall from "../Contact/BookCall";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -69,13 +68,9 @@ const Home = () => {
 
       <BookCall />
 
-      <StackSection>
-        <Testimonials />
-      </StackSection>
+      <Testimonials />
 
-      <StackSection>
-        <Footer />
-      </StackSection>
+      <Footer />
     </div>
   );
 };

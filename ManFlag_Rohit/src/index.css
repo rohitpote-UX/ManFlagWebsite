@@ -63,12 +63,18 @@
   animation: spin-slow 10s linear infinite;
 }
 
-html, body {
-  overflow-x: hidden;
-  max-width: 100vw;
+html {
+  overflow-x: clip;
+  max-width: 100%;
   background-color: #000000;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #000000;
+  overflow-x: visible;
 }
 
 ::selection {
