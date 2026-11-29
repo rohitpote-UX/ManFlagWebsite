@@ -162,62 +162,90 @@ const HomeLanding = () => {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 72% 48%, #C1121F 0%, #6a0008 38%, #000000 76%)"
+            "radial-gradient(circle at 75% 45%, #C1121F 0%, #6a0008 36%, #000000 74%)"
         }}
       />
 
-      {/* GRID */}
+      {/* ARCHITECTURAL GRID */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="w-full h-full grid grid-cols-2 md:grid-cols-4 grid-rows-4">
           {[...Array(16)].map((_, i) => (
-            <div key={i} className="border border-white/5 md:border-white/10" />
+            <div key={i} className="border border-white/5 md:border-white/[0.07]" />
           ))}
         </div>
       </div>
 
-      {/* DESKTOP IMAGE */}
-      <div
-        className="absolute right-[5%] lg:right-[7%] top-[15%] z-10 hidden md:block perspective-1000"
-        ref={desktopImageRef}
-      >
-        <div className="relative w-[50vw] lg:w-[41vw] h-[64vh] lg:h-[76vh] rounded-2xl overflow-hidden border border-white/15 shadow-[0_35px_100px_rgba(193,18,31,0.35)] group">
-          <img
-            src={D2}
-            alt="ManFlag Fitness Training"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+      {/* NAVBAR */}
+      <Navone />
 
-          {/* TOP RIGHT FILM TRIGGER */}
-          <button
-            onClick={() => setReelOpen(true)}
-            className="absolute top-5 right-5 bg-black/60 hover:bg-red-600 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 flex items-center gap-2.5 text-[10px] tracking-[0.22em] uppercase text-white transition-all duration-300 cursor-pointer"
-          >
-            <Play size={12} fill="currentColor" />
-            <span>WATCH FILM</span>
-          </button>
-
-          <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-[11px] tracking-[0.25em] uppercase text-white/85">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-600 inline-block animate-pulse" />
-              EST. 2018
-            </span>
-            <span>KUSUR / KARAD</span>
-          </div>
+      {/* DESKTOP 12-COLUMN AWWWARDS HERO */}
+      <div className="relative z-20 hidden md:grid max-w-[1440px] mx-auto h-full pt-28 pb-16 px-8 md:px-12 lg:px-16 grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* LEFT 7 COLS: EDITORIAL TYPOGRAPHY */}
+        <div className="col-span-7 flex flex-col justify-center">
+          <HeadTag />
         </div>
 
-        {/* FLOATING GLASS METRIC PILL */}
-        <div className="hidden lg:flex items-center gap-6 absolute -bottom-5 -left-10 bg-black/75 backdrop-blur-xl border border-white/15 rounded-2xl px-6 py-4 shadow-2xl">
-          <div>
-            <p className="text-xl font-extrabold text-white leading-none font-[M1]">500+</p>
-            <p className="text-[9px] tracking-[0.22em] uppercase text-white/55 mt-1">MEMBERS</p>
-          </div>
-          <div className="w-[1px] h-7 bg-white/15" />
-          <div>
-            <p className="text-xl font-extrabold text-red-500 leading-none font-[M1]">350+</p>
-            <p className="text-[9px] tracking-[0.22em] uppercase text-white/55 mt-1">TRANSFORMATIONS</p>
+        {/* RIGHT 5 COLS: FRAMED PORTRAIT + FILM TRIGGER */}
+        <div className="col-span-5 flex items-center justify-end perspective-1000" ref={desktopImageRef}>
+          <div className="relative w-full max-w-[460px] h-[62vh] lg:h-[70vh] rounded-2xl overflow-hidden border border-white/15 shadow-[0_35px_100px_rgba(193,18,31,0.35)] group bg-black">
+            <img
+              src={D2}
+              alt="ManFlag Fitness Training"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 brightness-95"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none" />
+
+            {/* TOP RIGHT FILM TRIGGER */}
+            <button
+              onClick={() => setReelOpen(true)}
+              className="absolute top-5 right-5 bg-black/65 hover:bg-red-600 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 flex items-center gap-2.5 text-[10px] tracking-[0.22em] uppercase text-white transition-all duration-300 cursor-pointer"
+            >
+              <Play size={12} fill="currentColor" />
+              <span>WATCH FILM</span>
+            </button>
+
+            {/* BOTTOM INSIDE CARD: METRICS + LOCATION */}
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <div className="flex items-center gap-4 bg-black/70 backdrop-blur-xl border border-white/15 rounded-xl px-4 py-2.5">
+                <div>
+                  <p className="text-base lg:text-lg font-extrabold text-white leading-none font-[M1]">500+</p>
+                  <p className="text-[8px] tracking-[0.2em] uppercase text-white/55 mt-1">MEMBERS</p>
+                </div>
+                <div className="w-[1px] h-6 bg-white/15" />
+                <div>
+                  <p className="text-base lg:text-lg font-extrabold text-red-500 leading-none font-[M1]">350+</p>
+                  <p className="text-[8px] tracking-[0.2em] uppercase text-white/55 mt-1">TRANSFORMATIONS</p>
+                </div>
+              </div>
+
+              <span className="text-[10px] tracking-[0.24em] uppercase text-white/75 pb-1">
+                KUSUR / KARAD
+              </span>
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* DESKTOP HERO BOTTOM BAR */}
+      <div className="hidden md:flex items-center justify-between absolute bottom-6 left-0 right-0 max-w-[1440px] mx-auto px-8 md:px-12 lg:px-16 z-20 pointer-events-none">
+        <div className="flex items-center gap-3 text-[11px] tracking-[0.25em] text-white/70 font-sans">
+          <span className="w-8 h-[1px] bg-red-600" />
+          <span>CERTIFIED PRO EXPERT</span>
+        </div>
+
+        <div className="flex items-center gap-2 text-[10px] tracking-[0.32em] uppercase text-white/50 font-sans">
+          <span>SCROLL TO EXPLORE</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping" />
+        </div>
+
+        <div className="text-[11px] tracking-[0.25em] text-white/50 font-mono">
+          [ 00 / HERO ]
+        </div>
+      </div>
+
+      {/* MOBILE HERO TYPOGRAPHY */}
+      <div className="relative z-20 md:hidden pt-20 px-5">
+        <HeadTag />
       </div>
 
       {/* DESKTOP FILM REEL MODAL */}
@@ -303,12 +331,6 @@ const HomeLanding = () => {
              </div>
           </div>
         </div>
-      </div>
-
-      {/* CONTENT */}
-      <div className="relative z-20">
-        <Navone />
-        <HeadTag />
       </div>
 
     </section>
