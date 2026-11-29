@@ -119,33 +119,77 @@ const About = () => {
         {/* MAIN GRID */}
         <div className="border border-t-0 border-[#1a1a1a] rounded-b-2xl overflow-hidden">
 
-          {/* OWNER STORY */}
-          <div className="stack-item p-8 sm:p-10 md:p-14 lg:p-16 border-b border-[#1a1a1a] flex flex-col justify-between gap-10 min-h-[45vh] lg:min-h-[55vh] relative z-10">
-            <p className="text-xs tracking-[0.28em] uppercase text-red-500 font-semibold">
-              • OUR ORIGIN &amp; MISSION
-            </p>
+          {/* OWNER STORY — AWWWARDS 12-COL EDITORIAL SPLIT */}
+          <div className="stack-item p-8 sm:p-10 md:p-14 lg:p-16 border-b border-[#1a1a1a] relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+              {/* LEFT 7 COLS: REFINED EDITORIAL MANIFESTO */}
+              <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+                <p className="text-[11px] tracking-[0.28em] uppercase text-red-500 font-semibold flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
+                  OUR ORIGIN &amp; MISSION
+                </p>
 
-            <h1
-              ref={paragraphRef}
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] leading-[1.3] lg:leading-[1.2] font-bold uppercase max-w-5xl tracking-tight"
-            >
-              {`WHAT STARTED AS ONE MAN'S PASSION FOR FITNESS IN A SMALL
-      TOWN HAS NOW BECOME A COMMUNITY OF PEOPLE CHASING
-      STRENGTH AND DISCIPLINE EVERY DAY. FROM EARLY MORNING
-      WORKOUTS TO BUILDING A GYM THAT INSPIRES HUNDREDS,
-      THIS JOURNEY IS BUILT ON HARD WORK, DEDICATION,
-      AND THE BELIEF THAT EVERY PERSON CAN TRANSFORM
-      THEIR BODY AND MIND.
-    `
-                .split(/\s+/)
-                .filter(Boolean)
-                .map((word, i) => (
-                  <span key={i} className="text-[#3a3a3a] mr-2.5 inline-block">
-                    {word}
-                  </span>
-                ))}
-            </h1>
+                <h2
+                  ref={paragraphRef}
+                  className="text-2xl sm:text-3xl lg:text-[36px] leading-[1.35] font-semibold tracking-tight max-w-2xl"
+                >
+                  {`What started as one man's passion for fitness in a small town has now become a community of people chasing strength and discipline every day. From early morning workouts to building a gym that inspires hundreds, this journey is built on hard work, dedication, and the belief that every person can transform their body and mind.`
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .map((word, i) => (
+                      <span key={i} className="text-[#4a4a4a] mr-2 inline-block">
+                        {word}
+                      </span>
+                    ))}
+                </h2>
 
+                {/* SUB-VALUES ROW */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                  <div>
+                    <p className="text-[10px] tracking-[0.25em] uppercase text-red-500 font-mono mb-1.5">
+                      01 / DISCIPLINE
+                    </p>
+                    <p className="text-sm text-white/65 leading-relaxed">
+                      Structured strength &amp; conditioning built around daily consistency.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] tracking-[0.25em] uppercase text-red-500 font-mono mb-1.5">
+                      02 / COMMUNITY
+                    </p>
+                    <p className="text-sm text-white/65 leading-relaxed">
+                      Over 500 members pushing each other toward real transformation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT 5 COLS: FRAMED EDITORIAL PHOTOGRAPH */}
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[4/5] w-full max-w-[420px] mx-auto lg:ml-auto rounded-2xl overflow-hidden border border-white/12 bg-[#0a0a0a] group shadow-2xl">
+                  <img
+                    src="/Images/editorial-strength-coach.jpg"
+                    alt="Ganesh Waske — ManFlag Founder"
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                    <div>
+                      <p className="text-[10px] tracking-[0.25em] uppercase text-red-500 font-semibold">
+                        FOUNDER &amp; HEAD COACH
+                      </p>
+                      <p className="text-lg font-bold tracking-wide text-white mt-0.5">
+                        Ganesh Waske
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono tracking-widest text-white/60">
+                      EST. 2018
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* BOTTOM 3-COLUMN ROW (NO EMPTY CELL) */}
