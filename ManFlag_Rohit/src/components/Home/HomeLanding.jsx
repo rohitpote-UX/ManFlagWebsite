@@ -185,42 +185,67 @@ const HomeLanding = () => {
           <HeadTag />
         </div>
 
-        {/* RIGHT 5 COLS: FRAMED PORTRAIT + FILM TRIGGER */}
+        {/* RIGHT 5 COLS: LAYERED WHITE-FRAMED STACK + MAIN PORTRAIT */}
         <div className="col-span-5 flex items-center justify-end perspective-1000" ref={desktopImageRef}>
-          <div className="relative w-full max-w-[460px] h-[62vh] lg:h-[70vh] rounded-2xl overflow-hidden border border-white/15 shadow-[0_35px_100px_rgba(193,18,31,0.35)] group bg-black">
-            <img
-              src={D2}
-              alt="ManFlag Fitness Training"
-              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 brightness-95"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none" />
-
-            {/* TOP RIGHT FILM TRIGGER */}
-            <button
-              onClick={() => setReelOpen(true)}
-              className="absolute top-5 right-5 bg-black/65 hover:bg-red-600 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 flex items-center gap-2.5 text-[10px] tracking-[0.22em] uppercase text-white transition-all duration-300 cursor-pointer"
-            >
-              <Play size={12} fill="currentColor" />
-              <span>WATCH FILM</span>
-            </button>
-
-            {/* BOTTOM INSIDE CARD: METRICS + LOCATION */}
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-              <div className="flex items-center gap-4 bg-black/70 backdrop-blur-xl border border-white/15 rounded-xl px-4 py-2.5">
-                <div>
-                  <p className="text-base lg:text-lg font-extrabold text-white leading-none font-[M1]">500+</p>
-                  <p className="text-[8px] tracking-[0.2em] uppercase text-white/55 mt-1">MEMBERS</p>
-                </div>
-                <div className="w-[1px] h-6 bg-white/15" />
-                <div>
-                  <p className="text-base lg:text-lg font-extrabold text-red-500 leading-none font-[M1]">350+</p>
-                  <p className="text-[8px] tracking-[0.2em] uppercase text-white/55 mt-1">TRANSFORMATIONS</p>
-                </div>
+          <div className="relative w-full max-w-[440px] h-[60vh] lg:h-[68vh] group">
+            {/* BACK LEFT WHITE-FRAMED GYM IMAGE */}
+            <div className="absolute inset-0 -rotate-6 -translate-x-7 translate-y-3 group-hover:-rotate-9 group-hover:-translate-x-11 transition-all duration-700 ease-out rounded-2xl p-1.5 bg-white/90 shadow-[0_25px_70px_rgba(0,0,0,0.65)] pointer-events-none">
+              <div className="w-full h-full rounded-xl overflow-hidden bg-white">
+                <img
+                  src="/Images/hero-white-gym-1.jpg"
+                  alt="ManFlag Minimalist Gym Studio"
+                  className="w-full h-full object-cover"
+                />
               </div>
+            </div>
 
-              <span className="text-[10px] tracking-[0.24em] uppercase text-white/75 pb-1">
-                KUSUR / KARAD
-              </span>
+            {/* BACK RIGHT WHITE-FRAMED GYM IMAGE */}
+            <div className="absolute inset-0 rotate-6 translate-x-7 -translate-y-2 group-hover:rotate-9 group-hover:translate-x-11 transition-all duration-700 ease-out rounded-2xl p-1.5 bg-white/90 shadow-[0_25px_70px_rgba(0,0,0,0.65)] pointer-events-none">
+              <div className="w-full h-full rounded-xl overflow-hidden bg-white">
+                <img
+                  src="/Images/hero-white-gym-2.jpg"
+                  alt="ManFlag Strength Training"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            {/* FRONT MAIN PORTRAIT FRAME */}
+            <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden border-2 border-white/25 shadow-[0_35px_100px_rgba(193,18,31,0.38)] bg-black">
+              <img
+                src={D2}
+                alt="ManFlag Fitness Training"
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 brightness-95"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none" />
+
+              {/* TOP RIGHT FILM TRIGGER */}
+              <button
+                onClick={() => setReelOpen(true)}
+                className="absolute top-5 right-5 bg-black/65 hover:bg-red-600 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 flex items-center gap-2.5 text-[10px] tracking-[0.22em] uppercase text-white transition-all duration-300 cursor-pointer"
+              >
+                <Play size={12} fill="currentColor" />
+                <span>WATCH FILM</span>
+              </button>
+
+              {/* BOTTOM INSIDE CARD: METRICS + LOCATION */}
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                <div className="flex items-center gap-4 bg-black/75 backdrop-blur-xl border border-white/15 rounded-xl px-4 py-2.5">
+                  <div>
+                    <p className="text-base lg:text-lg font-extrabold text-white leading-none font-[M1]">500+</p>
+                    <p className="text-[8px] tracking-[0.2em] uppercase text-white/55 mt-1">MEMBERS</p>
+                  </div>
+                  <div className="w-[1px] h-6 bg-white/15" />
+                  <div>
+                    <p className="text-base lg:text-lg font-extrabold text-red-500 leading-none font-[M1]">350+</p>
+                    <p className="text-[8px] tracking-[0.2em] uppercase text-white/55 mt-1">TRANSFORMATIONS</p>
+                  </div>
+                </div>
+
+                <span className="text-[10px] tracking-[0.24em] uppercase text-white/75 pb-1">
+                  KUSUR / KARAD
+                </span>
+              </div>
             </div>
           </div>
         </div>
