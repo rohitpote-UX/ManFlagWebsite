@@ -1,10 +1,19 @@
-import React, { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const footerImages = [
+  { src: "/Images/D2.jpeg", label: "MANFLAG" },
+  { src: "/Images/hero-white-gym-1.jpg", label: "STUDIO" },
+  { src: "/Images/editorial-strength-coach.jpg", label: "COACHING" },
+  { src: "/Images/D3.jpeg", label: "DISCIPLINE" },
+  { src: "/Images/hero-white-gym-2.jpg", label: "STRENGTH" },
+  { src: "/Images/editorial-gym-floor.jpg", label: "ARENA" },
+];
 
 const navLinks = [
   { num: "01", label: "HOME", path: "/" },
@@ -18,6 +27,9 @@ const socials = ["INSTAGRAM", "YOUTUBE", "FACEBOOK", "LINKEDIN", "WHATSAPP"];
 
 export default function Footer() {
   const footerRef = useRef(null);
+  const sigBoxRef = useRef(null);
+  const hoverPreviewRef = useRef(null);
+  const [sigHovered, setSigHovered] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -46,7 +58,24 @@ export default function Footer() {
       });
     }, footerRef);
 
-    return () => ctx.revert();
+    const box = sigBoxRef.current;
+    const preview = hoverPreviewRef.current;
+    let onMove;
+    if (box && preview) {
+      const xTo = gsap.quickTo(preview, "x", { duration: 0.45, ease: "power3.out" });
+      const yTo = gsap.quickTo(preview, "y", { duration: 0.45, ease: "power3.out" });
+      onMove = (e) => {
+        const rect = box.getBoundingClientRect();
+        xTo(e.clientX - rect.left - 90);
+        yTo(e.clientY - rect.top - 110);
+      };
+      box.addEventListener("mousemove", onMove);
+    }
+
+    return () => {
+      ctx.revert();
+      if (box && onMove) box.removeEventListener("mousemove", onMove);
+    };
   }, []);
 
   return (
@@ -174,14 +203,80 @@ export default function Footer() {
           </span>
         </Link>
 
-        {/* HUGE TYPOGRAPHY */}
-        <div className="footer-bottom w-full overflow-hidden relative py-10 md:py-12 px-6 md:px-12 group cursor-default">
-          <p className="text-[11px] font-mono uppercase tracking-[0.32em] text-red-600/70 group-hover:text-red-500 transition-colors duration-700 mb-2">
-            Thank you for visiting
+        {/* ANIMATED GYM PHOTO MARQUEE STRIP */}
+        <div className="footer-bottom w-full overflow-hidden border-b border-white/10 py-6 bg-[#050505]">
+          <div className="flex whitespace-nowrap animate-marquee gap-4 items-center">
+            {[...footerImages, ...footerImages].map((img, i) => (
+              <div
+                key={i}
+                className="relative w-44 sm:w-52 h-28 sm:h-32 shrink-0 rounded-xl overflow-hidden border border-white/12 group/img"
+              >
+                <img
+                  src={img.src}
+                  alt={img.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top grayscale group-hover/img:grayscale-0 group-hover/img:scale-110 transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                <span className="absolute bottom-2 left-3 text-[9px] font-mono tracking-[0.25em] text-white/75 group-hover/img:text-red-500 transition-colors">
+                  {img.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* HUGE INTERACTIVE TYPOGRAPHY WITH FLOATING PORTRAIT PREVIEW */}
+        <div
+          ref={sigBoxRef}
+          onMouseEnter={() => setSigHovered(true)}
+          onMouseLeave={() => setSigHovered(false)}
+          className="footer-bottom w-full overflow-hidden relative py-12 md:py-16 px-6 md:px-12 group cursor-default"
+        >
+          {/* SUBTLE RED RADIAL GLOW */}
+          <div
+            className={`absolute inset-0 pointer-events-none transition-opacity duration-700 ${
+              sigHovered ? "opacity-100" : "opacity-0"
+            }`}
+            style={{
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(193,18,31,0.18) 0%, transparent 70%)",
+            }}
+          />
+
+          {/* CURSOR-FOLLOWING FOUNDER PORTRAIT */}
+          <div
+            ref={hoverPreviewRef}
+            className={`hidden md:block absolute top-0 left-0 w-[180px] h-[220px] rounded-2xl overflow-hidden border-2 border-red-600/70 shadow-[0_20px_60px_rgba(220,38,38,0.35)] pointer-events-none z-20 transition-all duration-300 ${
+              sigHovered ? "opacity-100 scale-100 rotate-2" : "opacity-0 scale-75 -rotate-6"
+            }`}
+          >
+            <img
+              src="/Images/D2.jpeg"
+              alt="Ganesh Waske"
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+
+          <p className="relative z-10 text-[11px] font-mono uppercase tracking-[0.32em] text-red-600/80 group-hover:text-red-500 transition-colors duration-500 mb-3">
+            THANK YOU FOR VISITING · HOVER TO PREVIEW
           </p>
-          <h1 className="text-[11.5vw] lg:text-[10.5vw] text-center leading-none font-extrabold tracking-tight text-white/10 group-hover:text-white/25 transition-colors duration-700 whitespace-nowrap">
-            GANESH WASKE
+          <h1 className="relative z-10 text-[11.5vw] lg:text-[10.5vw] text-center leading-none font-extrabold tracking-tight text-white/15 group-hover:text-white/35 transition-colors duration-700 whitespace-nowrap">
+            GANESH <span className="text-red-600/25 group-hover:text-red-600/65 transition-colors duration-700">WASKE</span>
           </h1>
+        </div>
+
+        {/* BOTTOM COPYRIGHT & BACK TO TOP BAR */}
+        <div className="border-t border-white/10 px-6 md:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono tracking-[0.24em] uppercase text-white/45">
+          <span>© 2026 MANFLAG FITNESS · KUSUR / KARAD</span>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-flex items-center gap-2 text-white/65 hover:text-red-500 transition-colors cursor-pointer"
+          >
+            <span>BACK TO TOP</span>
+            <ArrowUp size={13} />
+          </button>
         </div>
       </div>
     </footer>
